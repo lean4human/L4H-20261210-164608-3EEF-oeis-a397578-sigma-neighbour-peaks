@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k equal to two the left neighbor is one, for which the divisor sum is one.",
+      "clause": "divisor-sum",
+      "conclusion": "The central value and both neighboring values use the same first-power divisor sum.",
+      "definitions": "Mathlib ArithmeticFunction.sigma with exponent one sums the first powers of the positive divisors, as in OEIS A000203.",
+      "dependencies": "The Target imports Mathlib.NumberTheory.ArithmeticFunction.Misc for the divisor-sum arithmetic function.",
+      "hypotheses": "The witness satisfies k at least two, so k and both neighboring arguments are positive.",
+      "nonvacuity": "The function has concrete positive-domain values, including the sum one plus two at argument two.",
+      "quantifiers": "The definition of the divisor sum applies at every positive argument used by the witness predicate.",
+      "scope_and_credit": "OEIS A397578 uses the A000203 divisor sum in its sequence definition, and Mathlib supplies its formal counterpart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET starts the OEIS sequence at one. At the Lean-only index zero, the value k equal to two satisfies the witness property.",
+      "clause": "index-and-witness-domain",
+      "conclusion": "Every positive n is covered by the universal quantifier, with a witness k at least two for each index.",
+      "definitions": "The input n is the sequence index and multiplier, while k represents the candidate sequence value.",
+      "dependencies": "The bound on k makes natural subtraction by one coincide with ordinary integer subtraction for the left neighbor.",
+      "hypotheses": "The bound two at most k is a conjunct of the witness property. Any integer satisfying that bound is a natural number.",
+      "nonvacuity": "The source lists a(1) equal to four, giving a concrete case at the first index of the quantified range.",
+      "quantifiers": "For each natural index n the target chooses one natural k, with the positive indices giving the OEIS range.",
+      "scope_and_credit": "The positive index convention comes from OEIS OFFSET, and the frozen text states the formal extension to the zero index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left argument equals one at k equal to two. At n equal to zero both products are zero.",
+      "clause": "simultaneous-strict-comparisons",
+      "conclusion": "Lean places each scaled neighbor on the left of a strict less-than sign, equivalent to the displayed strict greater-than inequalities.",
+      "definitions": "The factors multiply the divisor sums at k minus one and k plus one, respectively.",
+      "dependencies": "Natural number multiplication and strict order express the source comparisons with ArithmeticFunction.sigma at exponent one.",
+      "hypotheses": "The bound on k ensures both neighbor inputs are positive. The comparisons share the witness chosen for that n.",
+      "nonvacuity": "Each strict comparison imposes a separate condition on the same witness, and the source lists values for the first seven indices.",
+      "quantifiers": "Both comparisons are evaluated for the same existentially quantified k and the same universally quantified n.",
+      "scope_and_credit": "The two-sided predicate comes from the A397578 sequence heading. Its two comparisons are required together in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive index range begins at one. An elementary witness at n equal to zero accounts for the wider natural domain in Lean.",
+      "clause": "existence-of-least-witness",
+      "conclusion": "Existence of a witness implies existence of the least witness by well-ordering, and that least witness gives the converse.",
+      "definitions": "For each positive index, a(n) means the minimum of the natural numbers at least two that satisfy both inequalities.",
+      "dependencies": "The source correspondence uses well-ordering of the natural numbers. The frozen Lean target encodes the equivalent witness-existence proposition.",
+      "hypotheses": "The candidate set uses the witness bound and both comparisons specified in the frozen statement.",
+      "nonvacuity": "A least witness is guaranteed only once the witness set for that index is nonempty, which is the assertion made by the target.",
+      "quantifiers": "The universal quantifier precedes the existential quantifier, so each positive index may have a different witness.",
+      "scope_and_credit": "Alex Ratushnyak is credited by OEIS A397578. Trureturing supplies the separately cited formal resolution of the existence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This direct check supplies the sole additional index introduced by using Lean natural numbers.",
+      "clause": "zero-index-extension",
+      "conclusion": "At n equal to zero both scaled neighbor values are zero, which is strictly less than the central divisor sum three.",
+      "definitions": "The positive divisors of two are one and two, which gives three under the same divisor-sum definition.",
+      "dependencies": "This check uses the elementary divisor sum at two and multiplication by zero in the natural numbers.",
+      "hypotheses": "The choice k equal to two meets the witness bound, and its two neighboring arguments remain positive.",
+      "nonvacuity": "The concrete pair of index zero and witness two satisfies the witness bound and both strict comparisons.",
+      "quantifiers": "The universal quantifier over natural numbers applies at zero as well as at every positive index.",
+      "scope_and_credit": "The OEIS offset stays at one. The zero case belongs to the formal presentation and is explained in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3f152361176acdcb9a14d2799008c16eb64fce664846eaca69feee4186900c6",
+  "repository": "lean4human/L4H-20261210-164608-3EEF-oeis-a397578-sigma-neighbour-peaks",
+  "reviewer_operation": "site-review-xCOfJDIU5mOOg28aPrh7aoZtJOL3gGPP1f3YXmEX_cQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A397578 heading supplies the positive divisor sum, the least witness and both strict comparisons. OFFSET places the first index at one, and COMMENTS contains the full existence conjecture. The frozen README gives this positive-index question and explains the zero case. Target.lean uses one bounded witness per natural multiplier, with two conjunctive strict comparisons. Well-ordering recovers the minimum on the positive domain from a witness. Growth, the divisor-sum record property and exact values of the minimum are separate questions.",
+  "source_digest": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec",
+  "target_id": "proposition"
+}
