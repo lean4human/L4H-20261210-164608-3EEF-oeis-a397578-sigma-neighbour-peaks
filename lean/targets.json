@@ -24,6 +24,30 @@
           "value": "猜想要求同一个整数的约数和同时严格超过左右相邻整数约数和的任意指定正整数倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The OEIS offset is one. For positive n, the integer one fails the right inequality because its divisor sum is one and the divisor sum of two is three. At n equal to zero, two satisfies both inequalities.",
+        "correspondence": {
+          "conclusion": "The same witness satisfies both strict inequalities. Existence of a witness gives existence of the least witness by well-ordering.",
+          "correspondence": "Each strict greater-than comparison in the manuscript is written in Lean as a strict less-than comparison with interchanged sides.",
+          "definitions": "The source divisor sum matches ArithmeticFunction.sigma at exponent one, and the sequence value is the least natural number with the required property.",
+          "hypotheses": "For each positive multiplier, the witness is an integer at least two. The Lean universal quantifier additionally includes zero.",
+          "reviewer": "site-review-xCOfJDIU5mOOg28aPrh7aoZtJOL3gGPP1f3YXmEX_cQ",
+          "scope": "This target covers existence at every multiplier. Growth, the divisor-sum record property of the minimum and exact values are separate questions with their own source coordinates.",
+          "source_statement": "The sequence heading and OFFSET define the least witness for positive indices, and COMMENTS asks whether it exists at all such indices."
+        },
+        "dependencies": "The frozen target uses Mathlib ArithmeticFunction.sigma and natural arithmetic. Well-ordering relates the existential target to the sequence definition. The fixed Trureturing theorem is cited as a proof of the target.",
+        "domains": "The multiplier and witness in Lean are natural numbers. The lower bound on the witness makes both neighbors positive and gives the usual meaning to subtraction by one.",
+        "evidence": {
+          "audit_sha256": "5cf03f50f2589036803db5d19904414781733671a11f392988c4358c0a31e6f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3f152361176acdcb9a14d2799008c16eb64fce664846eaca69feee4186900c6"
+        },
+        "nonvacuity": "The source lists concrete values for the first seven positive indices. The general existence assertion still requires a qualifying witness at every index.",
+        "preparer": "site-publication-cd87e4862914db693aa50a6ec61ee0afac0b7acc",
+        "reviewer": "site-review-xCOfJDIU5mOOg28aPrh7aoZtJOL3gGPP1f3YXmEX_cQ",
+        "source_sha256": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec",
+        "target_digest": "cadbab22fe2a3ce168726ff05413f3ed2633bd0410ad5ed8ba0e26e5cbef1155"
+      },
       "source": {
         "authors": [
           "Alex Ratushnyak"
@@ -34,7 +58,7 @@
         "revision": "cd87e4862914db693aa50a6ec61ee0afac0b7acc",
         "sha256": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cadbab22fe2a3ce168726ff05413f3ed2633bd0410ad5ed8ba0e26e5cbef1155"
     }
   }

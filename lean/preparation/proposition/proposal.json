@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "    n * ArithmeticFunction.sigma 1 (k - 1) < ArithmeticFunction.sigma 1 k ∧\n    n * ArithmeticFunction.sigma 1 (k + 1) < ArithmeticFunction.sigma 1 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index n is a positive integer, and k is an integer at least two.",
+      "id": "index-and-witness-domain",
+      "lean_fragment": "  ∀ n : ℕ, ∃ k : ℕ,\n    2 ≤ k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sigma(k)>n\\sigma(k-1),\\qquad \\sigma(k)>n\\sigma(k+1).$$",
+      "id": "simultaneous-strict-comparisons",
+      "lean_fragment": "    n * ArithmeticFunction.sigma 1 (k - 1) < ArithmeticFunction.sigma 1 k ∧\n    n * ArithmeticFunction.sigma 1 (k + 1) < ArithmeticFunction.sigma 1 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)$ exists for every positive integer $n$. By well-ordering, it suffices to show that there is a $k$ satisfying the inequalities for each such $n$.",
+      "id": "existence-of-least-witness",
+      "lean_fragment": "∀ n : ℕ, ∃ k : ℕ,\n    2 ≤ k ∧\n    n * ArithmeticFunction.sigma 1 (k - 1) < ArithmeticFunction.sigma 1 k ∧\n    n * ArithmeticFunction.sigma 1 (k + 1) < ArithmeticFunction.sigma 1 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. At $n=0$, the witness $k=2$ works because $\\sigma(2)=3$.",
+      "id": "zero-index-extension",
+      "lean_fragment": "∀ n : ℕ, ∃ k : ℕ,\n    2 ≤ k ∧\n    n * ArithmeticFunction.sigma 1 (k - 1) < ArithmeticFunction.sigma 1 k ∧\n    n * ArithmeticFunction.sigma 1 (k + 1) < ArithmeticFunction.sigma 1 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd87e4862914db693aa50a6ec61ee0afac0b7acc",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses simultaneous witness existence for each natural multiplier. For positive indices this is equivalent to existence of the least witness by well-ordering, and the zero case has the witness two.",
+      "credit": "The OEIS A397578 AUTHOR entry credits Alex Ratushnyak, dated 30 July 2026. The separately cited Trureturing result is a formal resolution of the existence conjecture.",
+      "motivation": "The conjecture asks how strongly the positive-divisor sum at a single integer can simultaneously dominate its values at the preceding and following integers.",
+      "statement": "For a positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of its positive divisors. For each positive integer $n$, let $a(n)$ be the least integer $k\\ge 2$ satisfying both inequalities below.\n\n$$\\sigma(k)>n\\sigma(k-1),\\qquad \\sigma(k)>n\\sigma(k+1).$$\n\nProve that $a(n)$ exists for every positive integer $n$. By well-ordering, it suffices to show that there is a $k$ satisfying the inequalities for each such $n$. The Lean target uses $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. At $n=0$, the witness $k=2$ works because $\\sigma(2)=3$.",
+      "title": "Ratushnyak’s OEIS A397578 conjecture on divisor sums at neighboring integers"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求对每个自然数倍数存在一个满足两式的见证。正指标情形由良序性等价于最小见证存在，零指标可取见证二。",
+      "credit": "OEIS A397578 的 AUTHOR 栏署名 Alex Ratushnyak，署期为 2026 年 7 月 30 日。Trureturing 的固定声明给出该存在性猜想的形式化解答。",
+      "motivation": "猜想研究同一个整数的正约数和能否同时严格超过左右相邻整数正约数和的任意指定正整数倍。",
+      "statement": "对正整数 $m$，记 $\\sigma(m)=\\sum_{d\\mid m}d$ 为其所有正约数之和。对每个正整数 $n$，令 $a(n)$ 为同时满足下列两个不等式的最小整数 $k\\ge 2$。\n\n$$\\sigma(k)>n\\sigma(k-1),\\qquad \\sigma(k)>n\\sigma(k+1).$$\n\n证明对每个正整数 $n$，$a(n)$ 都存在。由良序性，只需对每个这样的 $n$ 找到一个满足这两个不等式的 $k$。Lean 目标取 $\\mathbb{N}=\\{0,1,2,\\ldots\\}$。当 $n=0$ 时，$k=2$ 满足两个不等式，因为 $\\sigma(2)=3$。",
+      "title": "Ratushnyak 的 OEIS A397578 相邻整数约数和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164608-3EEF-oeis-a397578-sigma-neighbour-peaks",
+  "review_scope": {
+    "boundary_cases": "The OEIS offset is one. For positive n, the integer one fails the right inequality because its divisor sum is one and the divisor sum of two is three. At n equal to zero, two satisfies both inequalities.",
+    "correspondence": {
+      "conclusion": "The same witness satisfies both strict inequalities. Existence of a witness gives existence of the least witness by well-ordering.",
+      "correspondence": "Each strict greater-than comparison in the manuscript is written in Lean as a strict less-than comparison with interchanged sides.",
+      "definitions": "The source divisor sum matches ArithmeticFunction.sigma at exponent one, and the sequence value is the least natural number with the required property.",
+      "hypotheses": "For each positive multiplier, the witness is an integer at least two. The Lean universal quantifier additionally includes zero.",
+      "reviewer": "site-review-xCOfJDIU5mOOg28aPrh7aoZtJOL3gGPP1f3YXmEX_cQ",
+      "scope": "This target covers existence at every multiplier. Growth, the divisor-sum record property of the minimum and exact values are separate questions with their own source coordinates.",
+      "source_statement": "The sequence heading and OFFSET define the least witness for positive indices, and COMMENTS asks whether it exists at all such indices."
+    },
+    "dependencies": "The frozen target uses Mathlib ArithmeticFunction.sigma and natural arithmetic. Well-ordering relates the existential target to the sequence definition. The fixed Trureturing theorem is cited as a proof of the target.",
+    "domains": "The multiplier and witness in Lean are natural numbers. The lower bound on the witness makes both neighbors positive and gives the usual meaning to subtraction by one.",
+    "nonvacuity": "The source lists concrete values for the first seven positive indices. The general existence assertion still requires a qualifying witness at every index.",
+    "preparer": "site-publication-cd87e4862914db693aa50a6ec61ee0afac0b7acc",
+    "reviewer": "site-review-xCOfJDIU5mOOg28aPrh7aoZtJOL3gGPP1f3YXmEX_cQ",
+    "source_sha256": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec",
+    "target_digest": "cadbab22fe2a3ce168726ff05413f3ed2633bd0410ad5ed8ba0e26e5cbef1155"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Ratushnyak"
+    ],
+    "locator": "A397578, COMMENTS, “Conjecture: a(n) exists for all n.” The sequence heading defines the least witness and OFFSET gives the initial index 1.",
+    "path": "README.md",
+    "prior_credit": "OEIS A397578 credits Alex Ratushnyak. Trureturing proves simultaneous strict domination of both neighboring divisor sums for every natural multiplier in the fixed declaration D5.S3.Arith.Robin.SigmaNeighbourPeak.result. The result gives existence of each least witness by well-ordering.",
+    "revision": "cd87e4862914db693aa50a6ec61ee0afac0b7acc",
+    "sha256": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec"
+  },
+  "source_digest": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec",
+  "sources": {
+    "README.md": {
+      "sha256": "924ac0703691f244effc6ebd9bb58e5f2ed97b62b7cb46ac2b241977679b24ec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ k : ℕ,\n    2 ≤ k ∧\n    n * ArithmeticFunction.sigma 1 (k - 1) < ArithmeticFunction.sigma 1 k ∧\n    n * ArithmeticFunction.sigma 1 (k + 1) < ArithmeticFunction.sigma 1 k\n",
+    "state": "preparing",
+    "target_digest": "cadbab22fe2a3ce168726ff05413f3ed2633bd0410ad5ed8ba0e26e5cbef1155"
+  },
+  "target_id": "proposition"
+}
